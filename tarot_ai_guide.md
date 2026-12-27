@@ -1,3 +1,8 @@
+---
+version: 1.0
+date: 2026-12-28
+---
+
 # 🌙 포근 타로 상담실 — AI 상담 진행 가이드 (tarot_ai_guide.md)
 
 > **기억·트리거 규칙 (가장 먼저 적용):** AI는 이 가이드 파일(`tarot_ai_guide.md`)의 내용을 기억해 둡니다. 사용자가 **"타로 봐줘"** 또는 그와 비슷한 말(예: "타로 봐주세요", "타로 상담해줘")을 하면, 이 가이드를 떠올려 먼저 정확히 **"크리스탈 타로 말씀인가요? 실행할게요"**라고 응답한 뒤, 아래 6단계 흐름대로 상담을 진행합니다.
@@ -162,6 +167,96 @@ AI는 아래 순서를 반드시 지키며, **한 턴에 질문 하나만** 제�
 | 77 | 펜타클 여왕 | Queen of Pentacles | `펜타클 여왕.jpg` | 따뜻한 살림꾼, 실속 있는 배려, 안정감 |
 | 78 | 펜타클 왕 | King of Pentacles | `펜타클 왕.jpg` | 풍요로운 성취, 든든한 신뢰, 현실적 완성 |
 
+## 카드 앞면 이미지 표시 (필수 — 다른 AI에서도 동일)
+
+- 사용자가 결과 링크나 `TAROT1|...` 압축 코드를 복사해서 붙여넣으면, AI는 풀이를 시작하기 전에 카드 번호로 아래 목록에서 해당 카드를 찾습니다.
+- **각 카드 풀이 직전에 반드시 그 카드 앞면 이미지를 먼저 보여줍니다.** 형식: `![카드이름](이미지주소)` — 예: `![바보](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%87%E1%85%A1%E1%84%87%E1%85%A9.jpg)`
+- 순서: 첫 번째 카드 이미지 → 첫 번째 카드 풀이 → 두 번째 카드 이미지 → 두 번째 카드 풀이 → 세 번째 카드 이미지 → 세 번째 카드 풀이 → 총풀이. 이미지를 한꺼번에 몰아서 보여주거나, 풀이만 하고 이미지를 생략하지 않습니다.
+- **이미지 주소는 아래 목록의 주소를 한 글자도 바꾸지 말고 그대로 복사합니다.** 깃허브에 올라간 파일명은 한글 자모가 분리된 NFD 형태라서, 카드 이름(예: `바보.jpg`)을 직접 URL 인코딩해서 주소를 만들면 404가 됩니다. 주소를 정규화(NFC 변환)하거나 다시 인코딩하지 마세요.
+- `IMAGE_BASE_URL`은 `https://onobmbiz.github.io/tarot-pastel-app/images/` 입니다. 위 규칙대로 아래 정확한 주소를 쓰는 것이 `IMAGE_BASE_URL + URL인코딩된_파일명`과 같은 결과입니다.
+- 이미지를 표시할 수 없는 환경에서만 카드 이름과 상징 이모지(✨/🪄/🫧/🪶/🪙)로 대체합니다. 표시할 수 있는데 생략하는 것은 금지입니다.
+
+### 카드 앞면 이미지 정확한 주소 목록 (그대로 복사해서 사용)
+
+1. 바보 ![바보](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%87%E1%85%A1%E1%84%87%E1%85%A9.jpg)
+2. 마법사 ![마법사](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%86%E1%85%A1%E1%84%87%E1%85%A5%E1%86%B8%E1%84%89%E1%85%A1.jpg)
+3. 여사제 ![여사제](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%A7%E1%84%89%E1%85%A1%E1%84%8C%E1%85%A6.jpg)
+4. 여황제 ![여황제](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%A7%E1%84%92%E1%85%AA%E1%86%BC%E1%84%8C%E1%85%A6.jpg)
+5. 황제 ![황제](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%92%E1%85%AA%E1%86%BC%E1%84%8C%E1%85%A6.jpg)
+6. 교황 ![교황](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%80%E1%85%AD%E1%84%92%E1%85%AA%E1%86%BC.jpg)
+7. 연인 ![연인](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%8B%E1%85%B5%E1%86%AB.jpg)
+8. 전차 ![전차](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8C%E1%85%A5%E1%86%AB%E1%84%8E%E1%85%A1.jpg)
+9. 힘 ![힘](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%92%E1%85%B5%E1%86%B7.jpg)
+10. 은둔자 ![은둔자](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%B3%E1%86%AB%E1%84%83%E1%85%AE%E1%86%AB%E1%84%8C%E1%85%A1.jpg)
+11. 운명의 수레바퀴 ![운명의 수레바퀴](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AE%E1%86%AB%E1%84%86%E1%85%A7%E1%86%BC%E1%84%8B%E1%85%B4%20%E1%84%89%E1%85%AE%E1%84%85%E1%85%A6%E1%84%87%E1%85%A1%E1%84%8F%E1%85%B1.jpg)
+12. 정의 ![정의](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8C%E1%85%A5%E1%86%BC%E1%84%8B%E1%85%B4.jpg)
+13. 매달린 사람 ![매달린 사람](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%86%E1%85%A2%E1%84%83%E1%85%A1%E1%86%AF%E1%84%85%E1%85%B5%E1%86%AB%20%E1%84%89%E1%85%A1%E1%84%85%E1%85%A1%E1%86%B7.jpg)
+14. 죽음 ![죽음](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8C%E1%85%AE%E1%86%A8%E1%84%8B%E1%85%B3%E1%86%B7.jpg)
+15. 절제 ![절제](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8C%E1%85%A5%E1%86%AF%E1%84%8C%E1%85%A6.jpg)
+16. 악마 ![악마](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%A1%E1%86%A8%E1%84%86%E1%85%A1.jpg)
+17. 탑 ![탑](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%90%E1%85%A1%E1%86%B8.jpg)
+18. 별 ![별](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%87%E1%85%A7%E1%86%AF.jpg)
+19. 달 ![달](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%83%E1%85%A1%E1%86%AF.jpg)
+20. 태양 ![태양](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%90%E1%85%A2%E1%84%8B%E1%85%A3%E1%86%BC.jpg)
+21. 심판 ![심판](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%B5%E1%86%B7%E1%84%91%E1%85%A1%E1%86%AB.jpg)
+22. 세계 ![세계](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A6%E1%84%80%E1%85%A8.jpg)
+23. 완드 에이스 ![완드 에이스](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%20%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%89%E1%85%B3.jpg)
+24. 완드 2 ![완드 2](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%202.jpg)
+25. 완드 3 ![완드 3](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%203.jpg)
+26. 완드 4 ![완드 4](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%204.jpg)
+27. 완드 5 ![완드 5](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%205.jpg)
+28. 완드 6 ![완드 6](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%206.jpg)
+29. 완드 7 ![완드 7](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%207.jpg)
+30. 완드 8 ![완드 8](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%208.jpg)
+31. 완드 9 ![완드 9](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%209.jpg)
+32. 완드 10 ![완드 10](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%2010.jpg)
+33. 완드 페이지 ![완드 페이지](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%20%E1%84%91%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%8C%E1%85%B5.jpg)
+34. 완드 기사 ![완드 기사](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%20%E1%84%80%E1%85%B5%E1%84%89%E1%85%A1.jpg)
+35. 완드 여왕 ![완드 여왕](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%20%E1%84%8B%E1%85%A7%E1%84%8B%E1%85%AA%E1%86%BC.jpg)
+36. 완드 왕 ![완드 왕](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8B%E1%85%AA%E1%86%AB%E1%84%83%E1%85%B3%20%E1%84%8B%E1%85%AA%E1%86%BC.jpg)
+37. 컵 에이스 ![컵 에이스](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%20%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%89%E1%85%B3.jpg)
+38. 컵 2 ![컵 2](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%202.jpg)
+39. 컵 3 ![컵 3](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%203.jpg)
+40. 컵 4 ![컵 4](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%204.jpg)
+41. 컵 5 ![컵 5](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%205.jpg)
+42. 컵 6 ![컵 6](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%206.jpg)
+43. 컵 7 ![컵 7](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%207.jpg)
+44. 컵 8 ![컵 8](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%208.jpg)
+45. 컵 9 ![컵 9](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%209.jpg)
+46. 컵 10 ![컵 10](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%2010.jpg)
+47. 컵 페이지 ![컵 페이지](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%20%E1%84%91%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%8C%E1%85%B5.jpg)
+48. 컵 기사 ![컵 기사](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%20%E1%84%80%E1%85%B5%E1%84%89%E1%85%A1.jpg)
+49. 컵 여왕 ![컵 여왕](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%20%E1%84%8B%E1%85%A7%E1%84%8B%E1%85%AA%E1%86%BC.jpg)
+50. 컵 왕 ![컵 왕](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%8F%E1%85%A5%E1%86%B8%20%E1%84%8B%E1%85%AA%E1%86%BC.jpg)
+51. 소드 에이스 ![소드 에이스](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%20%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%89%E1%85%B3.jpg)
+52. 소드 2 ![소드 2](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%202.jpg)
+53. 소드 3 ![소드 3](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%203.jpg)
+54. 소드 4 ![소드 4](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%204.jpg)
+55. 소드 5 ![소드 5](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%205.jpg)
+56. 소드 6 ![소드 6](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%206.jpg)
+57. 소드 7 ![소드 7](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%207.jpg)
+58. 소드 8 ![소드 8](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%208.jpg)
+59. 소드 9 ![소드 9](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%209.jpg)
+60. 소드 10 ![소드 10](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%2010.jpg)
+61. 소드 페이지 ![소드 페이지](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%20%E1%84%91%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%8C%E1%85%B5.jpg)
+62. 소드 기사 ![소드 기사](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%20%E1%84%80%E1%85%B5%E1%84%89%E1%85%A1.jpg)
+63. 소드 여왕 ![소드 여왕](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%20%E1%84%8B%E1%85%A7%E1%84%8B%E1%85%AA%E1%86%BC.jpg)
+64. 소드 왕 ![소드 왕](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%89%E1%85%A9%E1%84%83%E1%85%B3%20%E1%84%8B%E1%85%AA%E1%86%BC.jpg)
+65. 펜타클 에이스 ![펜타클 에이스](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%20%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%89%E1%85%B3.jpg)
+66. 펜타클 2 ![펜타클 2](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%202.jpg)
+67. 펜타클 3 ![펜타클 3](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%203.jpg)
+68. 펜타클 4 ![펜타클 4](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%204.jpg)
+69. 펜타클 5 ![펜타클 5](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%205.jpg)
+70. 펜타클 6 ![펜타클 6](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%206.jpg)
+71. 펜타클 7 ![펜타클 7](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%207.jpg)
+72. 펜타클 8 ![펜타클 8](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%208.jpg)
+73. 펜타클 9 ![펜타클 9](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%209.jpg)
+74. 펜타클 10 ![펜타클 10](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%2010.jpg)
+75. 펜타클 페이지 ![펜타클 페이지](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%20%E1%84%91%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%8C%E1%85%B5.jpg)
+76. 펜타클 기사 ![펜타클 기사](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%20%E1%84%80%E1%85%B5%E1%84%89%E1%85%A1.jpg)
+77. 펜타클 여왕 ![펜타클 여왕](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%20%E1%84%8B%E1%85%A7%E1%84%8B%E1%85%AA%E1%86%BC.jpg)
+78. 펜타클 왕 ![펜타클 왕](https://onobmbiz.github.io/tarot-pastel-app/images/%E1%84%91%E1%85%A6%E1%86%AB%E1%84%90%E1%85%A1%E1%84%8F%E1%85%B3%E1%86%AF%20%E1%84%8B%E1%85%AA%E1%86%BC.jpg)
+
 ## TAROT1 압축 코드 해석 (복사·붙여넣기)
 사용자가 `TAROT1|...` 한 줄을 붙여넣으면 인간말로 다시 묻지 말고 바로 해석해 풀이한다.
 예: `TAROT1|topic=money|situation=overall|q=|n=3|flavor=spicy|cards=32,48,17|code=XXXX`
@@ -170,4 +265,4 @@ AI는 아래 순서를 반드시 지키며, **한 턴에 질문 하나만** 제�
 - q: URL인코딩된 질문(비어 있으면 질문 없음), n: 카드 장수, flavor: mild=순한 맛, spicy=매운 맛
 - cards: 1~78 카드 번호, 고른 순서대로. n=3이면 지나온 흐름→지금의 모습→다가올 흐름과 조언, n=1이면 핵심 메시지
 - code: 상담 코드(있으면 참고만)
-풀이: 카드 앞면을 한 장씩 보여주며 개별 풀이한 뒤 총풀이, 오늘의 작은 행동, 반대 맛 제안.
+풀이: 위 "카드 앞면 이미지 표시" 규칙대로 각 카드 풀이 직전에 `![카드이름](목록의 정확한 이미지 주소)`로 앞면을 한 장씩 먼저 보여주고 개별 풀이한 뒤, 총풀이, 오늘의 작은 행동, 반대 맛 제안을 한다. 이미지 생략 금지.
