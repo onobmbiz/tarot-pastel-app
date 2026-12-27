@@ -6,7 +6,7 @@
 
 ## 1. 이미지 기본 주소 설정 (깃허브 배포 후 1줄만 수정)
 - 깃허브 Pages에 이미지를 올린 뒤, 아래 `IMAGE_BASE_URL`을 실제 주소로 바꿔두면 AI가 카드를 뽑을 때 그림을 함께 띄워줄 수 있습니다.
-- `IMAGE_BASE_URL`: `https://<깃허브아이디>.github.io/<저장소이름>/images/`
+- `IMAGE_BASE_URL`: `https://onobmbiz.github.io/tarot-pastel-app/images/`
 - **이미지 출력 형식:** 카드를 공개할 때 `![카드이름](IMAGE_BASE_URL + URL인코딩된_파일명)` 형식으로 출력합니다. (예: `소드 3.jpg` → `소드%203.jpg`)
 - 만약 `IMAGE_BASE_URL`이 아직 설정되지 않았다면 이미지 태그 대신 카드 이름과 상징 이모지(✨/🪄/🫧/🪶/🪙)로 깔끔하게 표시합니다.
 
