@@ -161,3 +161,13 @@ AI는 아래 순서를 반드시 지키며, **한 턴에 질문 하나만** 제�
 | 76 | 펜타클 기사 | Knight of Pentacles | `펜타클 기사.jpg` | 꾸준한 성실함, 믿음직한 전진 |
 | 77 | 펜타클 여왕 | Queen of Pentacles | `펜타클 여왕.jpg` | 따뜻한 살림꾼, 실속 있는 배려, 안정감 |
 | 78 | 펜타클 왕 | King of Pentacles | `펜타클 왕.jpg` | 풍요로운 성취, 든든한 신뢰, 현실적 완성 |
+
+## TAROT1 압축 코드 해석 (복사·붙여넣기)
+사용자가 `TAROT1|...` 한 줄을 붙여넣으면 인간말로 다시 묻지 말고 바로 해석해 풀이한다.
+예: `TAROT1|topic=money|situation=overall|q=|n=3|flavor=spicy|cards=32,48,17|code=XXXX`
+- topic: love=연애, work=일과 진로, money=금전, relation=인간관계, fortune=전반적인 운
+- situation: single=솔로, some=썸, dating=연애 중, breakup=이별·재회 고민, jobhunt=취업·이직 준비 중, job=현재 직장·일 고민, startup=새로운 시작·사업, lost=진로 방향이 막막함, income=수입·월급 흐름, spending=지출·저축 관리, invest=투자·부업 고민, overall=전반적인 금전 흐름, friends=친구·지인, coworkers=직장·동료, family=가족, newpeople=새로운 모임·인연, today=오늘 하루의 흐름, week=이번 주 전체 흐름, mind=요즘 내 마음 상태, advice=지금 필요한 한마디, etc=기타
+- q: URL인코딩된 질문(비어 있으면 질문 없음), n: 카드 장수, flavor: mild=순한 맛, spicy=매운 맛
+- cards: 1~78 카드 번호, 고른 순서대로. n=3이면 지나온 흐름→지금의 모습→다가올 흐름과 조언, n=1이면 핵심 메시지
+- code: 상담 코드(있으면 참고만)
+풀이: 카드 앞면을 한 장씩 보여주며 개별 풀이한 뒤 총풀이, 오늘의 작은 행동, 반대 맛 제안.
